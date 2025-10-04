@@ -1,0 +1,173 @@
+<!-- manga.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Manga & Books - Japanese Library</title>
+  <style>
+    body { background-color: #141414; color: white; font-family: Arial, sans-serif; padding: 20px; }
+    .series-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .series-card { width: 180px; transition: transform 0.3s; cursor: pointer; }
+    .series-card:hover { transform: scale(1.05); }
+    .series-card img { width: 100%; border-radius: 5px; }
+    a { color: red; text-decoration: none; }
+
+    /* Modal styles */
+    .modal {
+      display: none; /* مخفي افتراضياً */
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-content {
+      background-color: #222;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      color: white;
+      box-shadow: 0 0 10px #000;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-buttons a, .modal-buttons button {
+      flex: 1;
+      padding: 10px;
+      background-color: #e50914;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    textarea {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>Japanese Books and Manga</h1>
+
+  <!-- Filter controls -->
+  <div class="filter-controls">
+    <button class="btn-custom" onclick="filterSelection('all')">Show All</button>
+    <button class="btn-custom" onclick="filterSelection('manga')">Manga</button>
+    <button class="btn-custom" onclick="filterSelection('book')">Books</button>
+    <button class="btn-custom" onclick="filterSelection('fantasy')">Fantasy</button>
+    <button class="btn-custom" onclick="filterSelection('sci-fi')">Sci-Fi</button>
+  </div>
+
+  <div class="movie-row">
+    <div class="movie-card" data-genre="fantasy" data-type="manga" onclick="openModal('Attack on Titan')">
+      <img src="images/attack_on_titan.jpg" alt="Attack on Titan">
+      <h5>Attack on Titan</h5>
+      <p>In a world where humanity resides within enormous walls, a young boy vows to eradicate giant humanoid creatures.</p>
+    </div>
+    <div class="movie-card" data-genre="sci-fi" data-type="manga" onclick="openModal('Akira')">
+      <img src="images/akira.jpg" alt="Akira">
+      <h5>Akira</h5>
+      <p>A secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psychic psychopath.</p>
+    </div>
+    <div class="movie-card" data-genre="fantasy" data-type="book" onclick="openModal('Kafka on the Shore')">
+      <img src="images/kafka_on_the_shore.jpg" alt="Kafka on the Shore">
+      <h5>Kafka on the Shore</h5>
+      <p>A teenage boy, Kafka Tamura, runs away from home and journeys to a private library in Takamatsu.</p>
+    </div>
+    <div class="movie-card" data-genre="sci-fi" data-type="book" onclick="openModal('All You Need Is Kill')">
+      <img src="images/all_you_need_is_kill.jpg" alt="All You Need Is Kill">
+      <h5>All You Need Is Kill</h5>
+      <p>A new recruit in a war against aliens finds himself caught in a time loop where he lives the same day over and over.</p>
+    </div>
+  </div>
+
+  <p><a href="index.html">← Back to Home</a></p>
+
+  <!-- Modal structure -->
+  <div id="movieModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Book/Manga Title</h2>
+      <div class="modal-buttons">
+        <a href="#" id="readOnlineBtn" target="_blank">Read Online</a>
+        <a href="#" id="downloadBtn" target="_blank">Download</a>
+      </div>
+      <textarea id="commentBox" rows="4" placeholder="Write your comment here..."></textarea>
+      <button onclick="submitComment()">Submit Comment</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('movieModal').style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById('movieModal').style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('movieModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+    function submitComment() {
+      const comment = document.getElementById('commentBox').value.trim();
+      if(comment === "") {
+        alert("Please write a comment before submitting.");
+        return;
+      }
+      alert("Thank you for your comment: " + comment);
+      document.getElementById('commentBox').value = "";
+    }
+
+    function filterSelection(filter) {
+      const items = document.querySelectorAll('.movie-card');
+      if (filter === 'all') {
+        items.forEach(item => item.style.display = 'block');
+      } else {
+        items.forEach(item => {
+          const type = item.getAttribute('data-type');
+          const genre = item.getAttribute('data-genre');
+          if (type === filter || genre === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    // Show all items by default
+    filterSelection('all');
+  </script>
+</body>
+</html>
